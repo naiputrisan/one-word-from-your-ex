@@ -16,14 +16,17 @@ const ENTRY = "buffering";
 
 // The gate only accepts UTF-8 text of 1–24 characters, not only white
 // space, and the competition wants exactly one word — so refuse to emit
-// anything that would fail it instead of writing it.
+// anything that would fail it instead of writing it. A single word is
+// letters only: digits, punctuation or a hyphen would make it read as
+// something else (a code, a label, a phrase) and lose to a real word.
 const words = ENTRY.trim().split(/\s+/);
 if (
   ENTRY.length < 1 ||
   ENTRY.length > 24 ||
   ENTRY.trim().length === 0 ||
   words.length !== 1 ||
-  ENTRY.includes("\n")
+  ENTRY.includes("\n") ||
+  !/^[a-z]+$/i.test(ENTRY)
 ) {
   throw new Error(`entry fails the gate: ${ENTRY.length} chars, ${words.length} word(s)`);
 }
